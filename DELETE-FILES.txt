@@ -1,0 +1,11 @@
+Remove these obsolete, unsafe product photos from the existing public/img folder:
+- balisong.png
+- bb-gun.png
+- disc-shooter-1.png
+- disc-shooter-6.png
+- prank-knife.png
+- revolver.png
+- rubber-band-gun.png
+- rubber-band-pistol.png
+
+They are no longer used by the LatticeWorks safe-toy storefront.

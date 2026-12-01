@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useEffect, useMemo, useState } from 'react'
 import type { Product, Section } from '../data/catalog'
-import { catalogProducts, formatPrice } from '../data/catalog'
-import { emptyCatalog, getSupabaseConfig, loadCatalog, saveCatalog, uploadProductImage } from '../lib/liveCatalog'
+import { catalogProducts } from '../data/catalog'
+import { emptyCatalog, getSupabaseConfig, loadCatalog, saveCatalog } from '../lib/liveCatalog'
 import { AdminLogin, AdminHeader, MessageBar } from '../components/admin/AdminChrome'
 import { OverviewTab } from '../components/admin/OverviewTab'
 import { ProductsTab } from '../components/admin/ProductsTab'
@@ -132,6 +132,7 @@ function AdminPage() {
           sections={sections}
           persist={persist}
           busy={busy}
+          token={token}
           setDirty={() => setDirty(true)}
           notify={(m, e) => { setMessage(m); setIsError(!!e) }}
         />

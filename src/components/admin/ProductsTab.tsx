@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Product, Section } from '../../data/catalog'
 import { formatPrice, imageUrl } from '../../data/catalog'
 import { blankProduct } from '../../routes/admin'
+import { uploadProductImage } from '../../lib/liveCatalog'
 import { dangerButton, field, ghostButton, primaryButton } from './ui'
 
 type PersistFn = (next: Section[], note?: string) => Promise<void>
@@ -10,12 +11,14 @@ export function ProductsTab({
   sections,
   persist,
   busy,
+  token,
   setDirty,
   notify,
 }: {
   sections: Section[]
   persist: PersistFn
   busy: boolean
+  token: string
   setDirty: () => void
   notify: (message: string, isError?: boolean) => void
 }) {
@@ -57,7 +60,7 @@ export function ProductsTab({
       return
     }
     const id = product.id.trim() || `${product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now().toString().slice(-5)}`
-    if (!editingId && sections.some((s) => s.groups.some((g) => g.products.some((p) => p.id === id))))) {
+    if (!editingId && sections.some((s) => s.groups.some((g) => g.products.some((p) => p.id === id)))) {
       notify('That product ID is already in use.', true)
       return
     }
@@ -79,8 +82,7 @@ export function ProductsTab({
           },
     )
     if (imageFile) {
-      import('../../lib/liveCatalog').then(({ uploadProductImage }) =>
-        uploadProductImage(imageFile, sessionStorage.getItem('lw-admin-token') || '')
+      uploadProductImage(imageFile, token)
           .then((url) => {
             const withUrl = next.map((s) => ({
               ...s,
@@ -88,8 +90,7 @@ export function ProductsTab({
             }))
             return persist(withUrl, 'Product saved with new photo.')
           })
-          .catch((e) => notify(e instanceof Error ? e.message : 'Upload failed.', true)),
-      )
+          .catch((e) => notify(e instanceof Error ? e.message : 'Upload failed.', true))
     } else {
       void persist(next, editingId ? 'Product updated.' : 'Product added.')
     }
